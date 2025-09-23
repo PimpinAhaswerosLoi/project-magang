@@ -24,8 +24,6 @@ export const UserForm = ({ user }: { user?: UserEntity }) => {
         messageApi.error("Gagal Tambah Data");
       }
     });
-
-
   }
 
   const update = (id: string, values: UserFormData) =>{
@@ -41,8 +39,16 @@ export const UserForm = ({ user }: { user?: UserEntity }) => {
       }
     });
     
-
   }
+
+  //delete daata user
+  // const delete = (id: string) => {
+  //   startTransition(async()=>{
+  //     const result = await deleteUser(id)
+  //   }
+  
+  // )
+  // }
 
 
   const submit = (values: UserFormData ) => {
@@ -51,7 +57,6 @@ export const UserForm = ({ user }: { user?: UserEntity }) => {
     }else {
         create(values)
     }
-
   };
 
   return (

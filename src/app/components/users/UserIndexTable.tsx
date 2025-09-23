@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { UserEntity } from "./entity"
 import { Button, Flex, Table, TableProps } from "antd"
+import { useRouter } from "next/navigation";
 
 export const UserIndexTable = ({users}:{users: UserEntity[]}) => {
+
+  const router = useRouter()
 
 
     const columns: TableProps<UserEntity>['columns'] = [
@@ -31,7 +34,7 @@ export const UserIndexTable = ({users}:{users: UserEntity[]}) => {
         return (
             <div>
                 <Button href={`/users/${record.id}/edit`}>Edit</Button>
-                <Button>Hapus</Button>
+                <Button href={`/users`}>Hapus</Button>
             </div>
         )
     }
@@ -40,10 +43,23 @@ export const UserIndexTable = ({users}:{users: UserEntity[]}) => {
     
     return (<div>
     <Flex vertical gap = {'middle'}>
+    
 
       <Button type="primary" href="/users/new">Tambah User</Button>
 
-      <Table<UserEntity> columns={columns} dataSource={users} />;
+      <Table<UserEntity> 
+      columns={columns} 
+      dataSource={users} 
+      pagination={{
+      total: 24,
+      }} rowKey={(record)=> record.id}
+      onChange={(pagination)=>{ 
+      const current= pagination.current ?? 1
+      const pageSize= pagination.pageSize ?? 10
+      router.replace(`/users?page=${current}&limit=${pageSize}`)
+      }} 
+      
+      />;
 
     </Flex>
     </div>
