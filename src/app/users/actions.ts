@@ -1,6 +1,8 @@
 'use server'
 
+import { message } from "antd";
 import { UserEntity, UserFormData } from "../components/users/entity";
+import { revalidatePath } from "next/cache";
 
 export const createUser = async(values : UserFormData) =>{
     
@@ -45,6 +47,23 @@ export const updateUser = async(id: string, values: UserFormData) =>{
         return{success : false, message :"Gagal Update Data"}
       }
     }
+
+export  const destroyUser = async(id : string) => {
+    const result = await fetch(
+        `https://68ce1f226dc3f350777e2ba7.mockapi.io/api/v1/users/${id}`,
+        {
+          method: "DELETE"
+        }
+      );
+
+      if (result.ok) {
+        revalidatePath('/users')
+        return {success: true, message: "Berhasil Hapus User"}
+      } else {
+        return{success : false, message :"Gagal Hapus Data"}
+      }
+    }
+  
 
 // export const deleteUser = async (id: string) => {
 

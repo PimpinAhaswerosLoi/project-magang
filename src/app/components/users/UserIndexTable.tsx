@@ -4,6 +4,7 @@ import Link from "next/link";
 import { UserEntity } from "./entity"
 import { Button, Flex, Table, TableProps } from "antd"
 import { useRouter } from "next/navigation";
+import { UserDesteoy } from "./UserDestroy";
 
 export const UserIndexTable = ({users}:{users: UserEntity[]}) => {
 
@@ -32,10 +33,10 @@ export const UserIndexTable = ({users}:{users: UserEntity[]}) => {
     title: "Actions",
     render: (_, record) => {
         return (
-            <div>
+            <Flex gap= {"small"}>
                 <Button href={`/users/${record.id}/edit`}>Edit</Button>
-                <Button href={`/users`}>Hapus</Button>
-            </div>
+                <UserDesteoy user={record} />
+            </Flex>
         )
     }
   }
